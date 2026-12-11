@@ -1467,7 +1467,7 @@ void NodeGraphEditorWindow::HandleCanvasEvents(const NodeCanvasEvents& events)
         {
             NodeGraphDocLink link{ events.fromNode, events.fromPin, events.toNode, events.toPin };
             const NodeGraphDocLink* existing = doc.FindLinkFromPin(link.fromNode, link.fromPin);
-            if (!existing || !(*existing == link))
+            if (!existing || *existing != link)
             {
                 CommandHistory::Instance().ExecuteNoMerge(std::make_unique<AddLinkCommand>(m_Doc, link));
             }

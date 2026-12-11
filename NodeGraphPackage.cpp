@@ -34,7 +34,7 @@ using namespace DekiNodeGraph;
 
 extern "C"
 {
-    DEKI_NODEGRAPH_API int DekiNodeGraphEnsureRegistered(void)
+    DEKI_NODEGRAPH_API int DekiNodeGraphEnsureRegistered()
     {
 #ifdef DEKI_EDITOR
         if (s_NodeGraphRegistered)
@@ -49,12 +49,12 @@ extern "C"
 #endif
     }
 
-    DEKI_PLUGIN_API const char* DekiPluginGetName(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetName()
     {
         return "Deki Node Graph Package";
     }
 
-    DEKI_PLUGIN_API const char* DekiPluginGetVersion(void)
+    DEKI_PLUGIN_API const char* DekiPluginGetVersion()
     {
 #ifdef DEKI_PACKAGE_VERSION
         return DEKI_PACKAGE_VERSION;
@@ -63,18 +63,18 @@ extern "C"
 #endif
     }
 
-    DEKI_PLUGIN_API int DekiPluginInit(void)
+    DEKI_PLUGIN_API int DekiPluginInit()
     {
         return 0;
     }
 
-    DEKI_PLUGIN_API void DekiPluginShutdown(void)
+    DEKI_PLUGIN_API void DekiPluginShutdown()
     {
         s_NodeGraphRegistered = false;
     }
 
 #ifdef DEKI_EDITOR
-    DEKI_PLUGIN_API int DekiPluginGetComponentCount(void)
+    DEKI_PLUGIN_API int DekiPluginGetComponentCount()
     {
         return ::DekiNodeGraphGetAutoComponentCount();
     }
@@ -83,7 +83,7 @@ extern "C"
         return ::DekiNodeGraphGetAutoComponentMeta(index);
     }
 #else
-    DEKI_PLUGIN_API int DekiPluginGetComponentCount(void)
+    DEKI_PLUGIN_API int DekiPluginGetComponentCount()
     {
         return 0;
     }
@@ -93,7 +93,7 @@ extern "C"
     }
 #endif
 
-    DEKI_PLUGIN_API void DekiPluginRegisterComponents(void)
+    DEKI_PLUGIN_API void DekiPluginRegisterComponents()
     {
         DekiNodeGraphEnsureRegistered();
     }
@@ -109,7 +109,7 @@ extern "C"
     /// Users register again afterwards: a full reload reruns their static
     /// registrars, a plugin-only reload goes through
     /// ::DekiPluginRegisterComponents (see deki-fsm's DekiFsmRegisterGraphTypes).
-    DEKI_PLUGIN_API void DekiPluginClearRegistries(void)
+    DEKI_PLUGIN_API void DekiPluginClearRegistries()
     {
         SceneFormat::NodeFactory::Instance().Clear();
         NodeTypeRegistry::Instance().Clear();
