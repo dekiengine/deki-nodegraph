@@ -1,13 +1,12 @@
-#ifdef DEKI_EDITOR
-
 #include "deki-nodegraph/NodeTypeRegistry.h"
+
+#ifdef DEKI_HAS_DESCRIPTIONS
 #include "deki-nodegraph/DekiNode.h"  // full DekiNodeMeta
 
 #include <deki/LogSystem.h>
 
 #include <cstdio>
 
-// Editor extensions live in DekiEditor; the package's own types are in DekiNodeGraph.
 using namespace DekiNodeGraph;
 
 NodeTypeRegistry& NodeTypeRegistry::Instance()
@@ -74,4 +73,4 @@ void NodeTypeRegistry::Clear()
     m_ByName.clear();
 }
 
-#endif  // DEKI_EDITOR
+#endif  // DEKI_HAS_DESCRIPTIONS

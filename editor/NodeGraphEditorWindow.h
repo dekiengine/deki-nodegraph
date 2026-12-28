@@ -3,6 +3,7 @@
 #include <deki-editor/EditorWindow.h>
 #include <deki-editor/NodeCanvas.h>
 
+#include "deki-nodegraph/NodeGraphPreview.h"
 #include "deki-nodegraph/editor/NodeGraphDocument.h"
 
 #include <deki/reflection/Property.h>  // DekiPropertyType (by value below)
@@ -223,7 +224,7 @@ private:
     // Live preview. m_Preview is opaque: the domain's ops create and destroy
     // it, and this window never looks inside.
     void* m_Preview = nullptr;
-    const NodeGraphPreviewOps* m_PreviewOps = nullptr;  // the ops that created it
+    const DekiNodeGraph::NodeGraphPreviewOps* m_PreviewOps = nullptr;  // the ops that created it
     bool m_PreviewPlaying = true;
     bool m_PreviewCollapsed = false;
     float m_PreviewZoom = 48.0f;  // preview pixels per world meter

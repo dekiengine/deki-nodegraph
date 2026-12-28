@@ -1,6 +1,8 @@
 #pragma once
 
-#ifdef DEKI_EDITOR
+#include <deki/reflection/Property.h>
+
+#ifdef DEKI_HAS_DESCRIPTIONS
 #include <cstdint>
 #include <cstddef>
 #include <string>
@@ -12,10 +14,11 @@
 namespace DekiNodeGraph
 {
 
-#ifdef DEKI_EDITOR
+#ifdef DEKI_HAS_DESCRIPTIONS
 
-// Editor-only registry of node type metadata (DekiNodeMeta), which drives the
-// node canvas's add-node menu and per-node inspector.
+// Registry of node type metadata (DekiNodeMeta), which drives the node canvas's
+// add-node menu and per-node inspector. In the editor, and in a build that
+// carries descriptions (DEKI_HAS_DESCRIPTIONS).
 //
 // Like ComponentRegistry but kept separate on purpose, since nodes are not
 // components. Each node's generated REGISTER_NODE fills it when its DLL loads;
@@ -73,6 +76,6 @@ private:
     std::string m_MismatchDetail;
 };
 
-#endif  // DEKI_EDITOR
+#endif  // DEKI_HAS_DESCRIPTIONS
 
 }  // namespace DekiNodeGraph

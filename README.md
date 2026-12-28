@@ -87,12 +87,18 @@ its inspector or owns a graph, never both.
 | `NodeFactory.h/.cpp` | all platforms | type-erased create / deserialize / destroy by type id |
 | `NodeGraphData.h/.cpp` | all platforms | parses a compiled graph into node instances + a link table |
 | `NodeRef.h` | all platforms | reference to another node in the same graph |
-| `NodeTypeRegistry.*` | editor | node metadata for the add menu and inspector |
+| `NodeTypeRegistry.*` | with descriptions | node metadata for the add menu and inspector |
+| `NodeGraphDraft.*` | with descriptions | a graph being edited, for an editor on the device |
+| `NodeGraphHost.h` | all platforms | what a component that runs a graph offers such an editor |
 | `NodeGraphDomainRegistry.*` | editor | which `.asset` types are graphs |
 | `editor/NodeGraphDocument.*` | editor | the in-memory authoring document |
+| `editor/NodeGraphAssets.*` | editor | the assets a graph uses, so a build ships them |
 | `editor/NodePropertyJson.*` | editor | reflected value <-> JSON, for the document and undo |
 | `editor/NodeGraphCommands.h` | editor | undoable edits (add/move/delete/set/resize) |
 | `editor/NodeGraphEditorWindow.*` | editor | the Tools > Node Graph window |
+
+*With descriptions* is the editor, and a device build that asks for them with
+`DEKI_FEATURE_DESCRIPTIONS` (deki-graph-editor's does).
 
 ## Runtime
 

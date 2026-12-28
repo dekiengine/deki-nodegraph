@@ -12,6 +12,9 @@
 #include <deki/interop/Plugin.h>
 #include "deki-nodegraph/DekiNode.h"
 #include <deki/LogSystem.h>
+#ifdef DEKI_EDITOR
+#include "editor/NodeGraphAssets.h"
+#endif
 
 extern void DekiNodeGraphRegisterComponents();
 extern int DekiNodeGraphGetAutoComponentCount();
@@ -96,6 +99,9 @@ extern "C"
     DEKI_PLUGIN_API void DekiPluginRegisterComponents()
     {
         DekiNodeGraphEnsureRegistered();
+#ifdef DEKI_EDITOR
+        RegisterGraphAssets();
+#endif
     }
 
 #ifdef DEKI_EDITOR
@@ -114,6 +120,7 @@ extern "C"
         SceneFormat::NodeFactory::Instance().Clear();
         NodeTypeRegistry::Instance().Clear();
         NodeGraphDomainRegistry::Instance().Clear();
+        ForgetGraphAssets();
     }
 #endif
 

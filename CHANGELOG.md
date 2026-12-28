@@ -10,6 +10,18 @@ alongside one that has them.
 
 ## Unreleased
 
+### Added
+- **A node graph can be edited on a device.** `NodeGraphDraft` is a graph being
+  edited without the editor's libraries: it reads and writes the compiled
+  graph, and adds, copies, links and removes nodes. `INodeGraphHost` is how such
+  an editor finds what runs a graph and hands it the changed one. The node
+  types' descriptions (`NodeTypeRegistry`) are there in a build that asks for
+  descriptions (`DEKI_HAS_DESCRIPTIONS`), no longer only in the editor.
+
+### Fixed
+- A build ships what a graph uses, such as an animation an action plays. An
+  asset named only in a graph was left out, and on a device it did nothing.
+
 ### Changed
 - Code moved off C idioms, with no change in behaviour: `()` in place of
   `(void)` in parameter lists, `a != b` in place of `!(a == b)`.

@@ -6,8 +6,10 @@
 // A node type is a plain reflected struct marked DEKI_NODE (see DekiProperty.h)
 // with DEKI_EXPORT fields. For each node the codegen emits:
 //   - a runtime `bool DeserializeMsgPack(T&, SceneMsgPackParser&, uint32_t)` (all platforms)
-//   - editor-only GetProperties()/GetPropertyCount()/GetNodeMeta()
-//   - REGISTER_RUNTIME_NODE(T) and (editor) REGISTER_NODE(T), inline in T.gen.cpp
+//   - GetProperties()/GetPropertyCount()/GetNodeMeta(), where the build carries
+//     descriptions (DEKI_HAS_DESCRIPTIONS: the editor, and a game with a node
+//     editor of its own)
+//   - REGISTER_RUNTIME_NODE(T) and, with descriptions, REGISTER_NODE(T), inline in T.gen.cpp
 // so new node types register from their own DLL with no editor rebuild.
 
 #include <deki/reflection/Property.h>
@@ -17,15 +19,18 @@
 // have no precompiled header to supply it.
 #include <deki/Component.h>
 
-#ifdef DEKI_EDITOR
+#ifdef DEKI_HAS_DESCRIPTIONS
 #include "deki-nodegraph/NodeTypeRegistry.h"
+#endif
+#ifdef DEKI_EDITOR
 #include "deki-nodegraph/NodeGraphDomainRegistry.h"
 #endif
 
 namespace DekiNodeGraph
 {
 
-/// Metadata for one node type (editor only; drives the node canvas).
+/// Metadata for one node type, which drives the node canvas. Filled only where
+/// the build carries descriptions (DEKI_HAS_DESCRIPTIONS).
 struct DekiNodeMeta
 {
     const char* name;                      // node type name (StaticNodeName); stable id
@@ -94,8 +99,8 @@ struct DekiNodeMeta
         }                                                                                                              \
     } s_##ClassName##_NodeFactoryRegistrar
 
-// Editor: registers the metadata in NodeTypeRegistry (add-node menu, inspector).
-#ifdef DEKI_EDITOR
+// Registers the metadata in NodeTypeRegistry (add-node menu, inspector).
+#ifdef DEKI_HAS_DESCRIPTIONS
 #define REGISTER_NODE(ClassName)                                                                                       \
     static struct ClassName##_NodeRegistrar                                                                            \
     {                                                                                                                  \
@@ -106,7 +111,7 @@ struct DekiNodeMeta
         }                                                                                                              \
     } s_##ClassName##_NodeRegistrar
 #else
-#define REGISTER_NODE(ClassName) /* editor-only */
+#define REGISTER_NODE(ClassName) /* no descriptions in this build */
 #endif
 
 // Editor: registers a node graph domain from the owning package or project
