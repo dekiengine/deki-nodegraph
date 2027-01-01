@@ -84,7 +84,7 @@ window.addEventListener('load', function () {
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">deki-nodegraph<span id="projectnumber">&#160;0.71.1</span>
+   <div id="projectname">deki-nodegraph<span id="projectnumber">&#160;0.72.0</span>
    </div>
    <div id="projectbrief">Deki パッケージリファレンス</div>
   </td>
@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 <img src="deki-nodegraph.png" alt=""/>
 </div>
     <p>ノードグラフのキャンバス。エディターウィンドウ、元に戻す（Undo）、ドメイン、ノード登録を提供し、ノードが何を意味するかには関与しません。</p>
-<p>リポジトリ: <a href="https://github.com/dekiengine/deki-nodegraph">github.com/dekiengine/deki-nodegraph</a> · 最新リリース: 0.60.0 · エンジン 0.40.0 以降が必要</p>
+<p>リポジトリ: <a href="https://github.com/dekiengine/deki-nodegraph">github.com/dekiengine/deki-nodegraph</a> · 最新リリース: 0.72.0 · エンジン 0.72.0 以降が必要</p>
 <p><span class="tt">DekiEditor --packages-add deki-nodegraph &lt;project&gt;</span> か、パッケージマネージャーからインストールします。エンジン自身のコンポーネントと C++ API は <a href="https://dekiengine.github.io/docs/ja/">Deki のドキュメント</a>にあります。</p>
 <p>エディターでは <b>Node Graph</b> と表示されます。</p>
 <p>このパッケージは、エンジンが呼び出すドライバーまたはライブラリです。詳しくは README を参照してください。</p>
@@ -150,22 +150,27 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 変更履歴</h1>
 <p>変更履歴は英語です。</p>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
-0.60.0</h2>
+0.72.0</h2>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Added</h2>
+<ul>
+<li><b>A node graph can be edited on a device.</b> <span class="tt">NodeGraphDraft</span> is a graph being edited without the editor's libraries: it reads and writes the compiled graph, and adds, copies, links and removes nodes. <span class="tt">INodeGraphHost</span> is how such an editor finds what runs a graph and hands it the changed one. The node types' descriptions (<span class="tt">NodeTypeRegistry</span>) are there in a build that asks for descriptions (<span class="tt">DEKI_HAS_DESCRIPTIONS</span>), no longer only in the editor.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Fixed</h2>
+<ul>
+<li>A build ships what a graph uses, such as an animation an action plays. An asset named only in a graph was left out, and on a device it did nothing.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+0.60.0</h2>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 Changed</h2>
 <ul>
 <li>Code moved off C idioms, with no change in behaviour: <span class="tt">()</span> in place of <span class="tt">(void)</span> in parameter lists, <span class="tt">a != b</span> in place of <span class="tt">!(a == b)</span>.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
-0.40.0</h2>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
-Changed</h2>
-<ul>
-<li><span class="tt">minEngine</span> 0.40.0: built against engine 0.40.0. A build of this package from before does not load and is rebuilt.</li>
-</ul>
 <p>それ以前のリリース: <a href="https://github.com/dekiengine/deki-nodegraph/blob/master/CHANGELOG.md">CHANGELOG.md</a></p>
 <hr  />
-<p>パッケージのリフレクションデータから生成しています (エンジン 0.71.1)。プロパティ名はシーンファイルで使われるキーです。名前を変えても別名が残ります (<a href="https://github.com/dekiengine/deki-editor/blob/master/COMPATIBILITY.md">互換性</a>)。 </p>
+<p>パッケージのリフレクションデータから生成しています (エンジン 0.72.0)。プロパティ名はシーンファイルで使われるキーです。名前を変えても別名が残ります (<a href="https://github.com/dekiengine/deki-editor/blob/master/COMPATIBILITY.md">互換性</a>)。 </p>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->

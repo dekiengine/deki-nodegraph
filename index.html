@@ -83,7 +83,7 @@ window.addEventListener('load', function () {
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">deki-nodegraph<span id="projectnumber">&#160;0.71.1</span>
+   <div id="projectname">deki-nodegraph<span id="projectnumber">&#160;0.72.0</span>
    </div>
    <div id="projectbrief">Deki package reference</div>
   </td>
@@ -141,29 +141,34 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html',''
 <img src="deki-nodegraph.png" alt=""/>
 </div>
     <p>Generic node graph editor: canvas view, domains, undo, and node registration</p>
-<p>Repository: <a href="https://github.com/dekiengine/deki-nodegraph">github.com/dekiengine/deki-nodegraph</a> · Latest release: 0.60.0 · Needs engine 0.40.0+</p>
+<p>Repository: <a href="https://github.com/dekiengine/deki-nodegraph">github.com/dekiengine/deki-nodegraph</a> · Latest release: 0.72.0 · Needs engine 0.72.0+</p>
 <p>Install with <span class="tt">DekiEditor --packages-add deki-nodegraph &lt;project&gt;</span>, or from the Package Manager. The engine's own components and C++ API are in the <a href="https://dekiengine.github.io/docs/">Deki docs</a>.</p>
 <p>Shown in the editor as <b>Node Graph</b>.</p>
 <p>This package is a driver or a library the engine calls into. Its README has the details.</p>
 <h1 class="doxsection"><a class="anchor" id="changelog"></a>
 Changelog</h1>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
-0.60.0</h2>
+0.72.0</h2>
 <h2 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Added</h2>
+<ul>
+<li><b>A node graph can be edited on a device.</b> <span class="tt">NodeGraphDraft</span> is a graph being edited without the editor's libraries: it reads and writes the compiled graph, and adds, copies, links and removes nodes. <span class="tt">INodeGraphHost</span> is how such an editor finds what runs a graph and hands it the changed one. The node types' descriptions (<span class="tt">NodeTypeRegistry</span>) are there in a build that asks for descriptions (<span class="tt">DEKI_HAS_DESCRIPTIONS</span>), no longer only in the editor.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Fixed</h2>
+<ul>
+<li>A build ships what a graph uses, such as an animation an action plays. An asset named only in a graph was left out, and on a device it did nothing.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+0.60.0</h2>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 Changed</h2>
 <ul>
 <li>Code moved off C idioms, with no change in behaviour: <span class="tt">()</span> in place of <span class="tt">(void)</span> in parameter lists, <span class="tt">a != b</span> in place of <span class="tt">!(a == b)</span>.</li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
-0.40.0</h2>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
-Changed</h2>
-<ul>
-<li><span class="tt">minEngine</span> 0.40.0: built against engine 0.40.0. A build of this package from before does not load and is rebuilt.</li>
-</ul>
 <p>Earlier releases: <a href="https://github.com/dekiengine/deki-nodegraph/blob/master/CHANGELOG.md">CHANGELOG.md</a>.</p>
 <hr  />
-<p>Generated from the package's reflection data (engine 0.71.1). Property names are the keys used in scene files. Renames keep an alias (<a href="https://github.com/dekiengine/deki-editor/blob/master/COMPATIBILITY.md">compatibility</a>). </p>
+<p>Generated from the package's reflection data (engine 0.72.0). Property names are the keys used in scene files. Renames keep an alias (<a href="https://github.com/dekiengine/deki-editor/blob/master/COMPATIBILITY.md">compatibility</a>). </p>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->
