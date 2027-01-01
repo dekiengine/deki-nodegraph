@@ -26,6 +26,12 @@ alongside one that has them.
 - Code moved off C idioms, with no change in behaviour: `()` in place of
   `(void)` in parameter lists, `a != b` in place of `!(a == b)`.
 
+## 0.60.0
+
+### Changed
+- Code moved off C idioms, with no change in behaviour: `()` in place of
+  `(void)` in parameter lists, `a != b` in place of `!(a == b)`.
+
 ## 0.40.0
 
 ### Changed
