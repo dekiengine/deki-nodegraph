@@ -22,10 +22,6 @@ alongside one that has them.
 - A build ships what a graph uses, such as an animation an action plays. An
   asset named only in a graph was left out, and on a device it did nothing.
 
-### Changed
-- Code moved off C idioms, with no change in behaviour: `()` in place of
-  `(void)` in parameter lists, `a != b` in place of `!(a == b)`.
-
 ## 0.60.0
 
 ### Changed
